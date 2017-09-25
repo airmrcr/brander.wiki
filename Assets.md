@@ -120,7 +120,7 @@ The `"output"` configuration is ignored entirely by this task type as there is n
 The following formats at supported by `clean` tasks:
 
 Input Format | Output Format
--------------+--------------
+------------ | -------------
 *Any*        | *Ignored*
 
 ### Examples
@@ -157,7 +157,7 @@ TODO: Describe convert tasks
 The following formats at supported by `convert` tasks:
 
 Input Format | Output Format
--------------+--------------
+------------ | -------------
 `png`        | `ico`
 `svg`        | `png`
 
@@ -176,7 +176,7 @@ The `"output"` configuration is entirely optional, however, the `"output.dir"` a
 The following formats at supported by `optimize` tasks:
 
 Input Format | Output Format
--------------+--------------
+------------ | -------------
 `svg`        | *Ignored*
 
 ### Examples

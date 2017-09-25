@@ -264,7 +264,7 @@ Creates an ICO file containing multiple multiple PNG files resized from each PNG
         "files": "logo/**/*-256x256.png"
       },
       "output": {
-        "format": "ico"
+        "files": "<%= file.base(true).replace('-256x256', '') %>.ico"
       },
       "options": {
         "groupBy": "<%= file.dir %>",

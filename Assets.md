@@ -29,7 +29,7 @@ Brander's ability to generate assets is built on a task-based system which can b
       "properties": {
         "groupBy": { "type": "string" },
         "sizes": {
-          "type": "array"
+          "type": "array",
           "items": {
             "anyOf": [
               {

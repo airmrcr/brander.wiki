@@ -1,5 +1,3 @@
-TODO
-
 Brander's ability to generate assets is built on a task-based system which can be configured in the `.branderrc` file. These all follow the same general schema within the configuration:
 
 ``` json
@@ -66,18 +64,86 @@ Brander's ability to generate assets is built on a task-based system which can b
 }
 ```
 
-## Tasks
+The tasks are executed in the order in which they are declared within the configuration file. A task can only be executed for a single input and output format combination, however, you can simply declare multiple tasks for different formats. For example, the following configuration is invalid as the `"input.files"` configuration contains files of mixed formats:
 
-TODO: Intro to tasks
+``` json
+{
+  "tasks": [
+    {
+      "task": "clean",
+      "input": {
+        "files": [
+          "logo/**/*.png",
+          "logo/**/*.min.svg"
+        ]
+      }
+    }
+  ]
+}
+```
 
-### Clean
+But this could easily by fixed by splitting that task up for each unique format:
 
-TODO: Describe clean tasks
+``` json
+{
+  "tasks": [
+    {
+      "task": "clean",
+      "input": {
+        "files": "logo/**/*.png"
+      }
+    },
+    {
+      "task": "clean",
+      "input": {
+        "files": "logo/**/*.min.svg"
+      }
+    }
+  ]
+}
+```
 
-### Convert
+# Tasks
+
+Tasks are split into three types: `clean`, `convert`, and `optimize`. The `"task"` configuration is used to identify one of these and the rest of the information is only needed to provide the specifics for that task. There are some variations with relating to the configuration between these types that will be explained further in the sections below.
+
+TODO: Cover evaluated values (file.dir, file.name, option.groupBy)
+
+## Clean
+
+`clean` tasks simply force deletes all of the input files found. These are generally declared before or after all other tasks, however, they can be declared at any point.
+
+The `"output"` configuration is ignored entirely by this task type as there is no output generated as a result of its execution.
+
+### Examples
+
+Removing all PNG and optimized SVG files before re-generating them:
+
+``` json
+{
+  "tasks": [
+    {
+      "task": "clean",
+      "input": {
+        "files": "logo/**/*.png"
+      }
+    },
+    {
+      "task": "clean",
+      "input": {
+        "files": "logo/**/*.min.svg"
+      }
+    }
+  ]
+}
+```
+
+This is good practice to ensure a clean slate each time Brander is executed.
+
+## Convert
 
 TODO: Describe convert tasks
 
-### Optimize
+## Optimize
 
 TODO: Describe convert tasks

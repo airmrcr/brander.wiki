@@ -150,7 +150,11 @@ This is good practice to ensure a clean slate each time Brander is executed.
 
 ## Convert
 
-TODO: Describe convert tasks
+`convert` tasks attempt to generated versions of all of the input files found in an entirely different format by converting them.
+
+The `"output"` configuration is **required**, however, the `"output.dir"` configuration is entirely optional and output files will be written to the same directory as the original input file, by default. As for the `"output.file"` and `"output.format"` configurations; only one is required but both can be provided for ultimate control. When the `"output.file"` configuration is provided and the `"output.format"` configuration isn't, an attempt will be made to derive the latter from `"output.files"` by parsing the file extension. Likewise, if the `"output.format"` configuration is provided and the `"output.file"` configuration isn't, an attempt will be made to derive the latter from `"output.format"` and the input file (i.e. `"<%= file.base(true) %>." + outputFile.format`).
+
+All `convert` tasks supports the `"options.sizes"` configuration which can be used to control the output files generated. For SVG to PNG conversion, this can be used to generate a PNG file for each size per input file. However, for PNG to ICO conversion, this can be used to specify the size of the input files that are being written to the single ICO file. The `"options.groupBy"` configuration can be useful for using a single task declaration to generate convert PNG files to multiple ICO files.
 
 ### Formats
 
@@ -163,7 +167,119 @@ Input Format | Output Format
 
 ### Examples
 
-TODO
+Converts SVG files with 1:1 aspect ratio to PNG files:
+
+``` json
+{
+  "tasks": [
+    {
+      "task": "convert",
+      "input": {
+        "files": "logo/**/*.svg"
+      },
+      "output": {
+        "format": "png"
+      },
+      "options": {
+        "sizes": [
+          16,
+          32,
+          64,
+          128
+          256,
+          512,
+          1024
+        ]
+      }
+    }
+  ]
+}
+```
+
+Converts SVG files with 4:3 aspect ratio to PNG files:
+
+``` json
+{
+  "tasks": [
+    {
+      "task": "convert",
+      "input": {
+        "files": "banner/**/*.svg"
+      },
+      "output": {
+        "format": "png"
+      },
+      "options": {
+        "sizes": [
+          "400x300",
+          "1000x750"
+        ]
+      }
+    }
+  ]
+}
+```
+
+Creates an ICO file containing all PNG files:
+
+``` json
+{
+  "tasks": [
+    {
+      "task": "convert",
+      "input": {
+        "files": [
+          "logo/base/my-brand-logo-16x16.png",
+          "logo/base/my-brand-logo-32x32.png",
+          "logo/base/my-brand-logo-64x64.png",
+          "logo/base/my-brand-logo-128x128.png",
+          "logo/base/my-brand-logo-256x256.png"
+        ]
+      },
+      "output": {
+        "format": "ico"
+      },
+      "options": {
+        "sizes": [
+          16,
+          32,
+          64,
+          128,
+          256,
+        ]
+      }
+    }
+  ]
+}
+```
+
+Creates an ICO file containing multiple multiple PNG files resized from each PNG input file:
+
+``` json
+{
+  "tasks": [
+    {
+      "task": "convert",
+      "input": {
+        "files": "logo/**/*-256x256.png"
+      },
+      "output": {
+        "format": "ico"
+      },
+      "options": {
+        "groupBy": "<%= file.dir %>",
+        "sizes": [
+          16,
+          32,
+          64,
+          128,
+          256,
+        ]
+      }
+    }
+  ]
+}
+```
 
 ## Optimize
 

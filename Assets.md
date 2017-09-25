@@ -115,9 +115,17 @@ TODO: Cover evaluated values (file.dir, file.name, option.groupBy)
 
 The `"output"` configuration is ignored entirely by this task type as there is no output generated as a result of its execution.
 
+### Formats
+
+The following formats at supported by `clean` tasks:
+
+Input Format | Output Format
+-------------+--------------
+*Any*        | *Ignored*
+
 ### Examples
 
-Removing all PNG and optimized SVG files before re-generating them:
+Removes all PNG and optimized SVG files before doing anything else:
 
 ``` json
 {
@@ -144,6 +152,54 @@ This is good practice to ensure a clean slate each time Brander is executed.
 
 TODO: Describe convert tasks
 
+### Formats
+
+The following formats at supported by `convert` tasks:
+
+Input Format | Output Format
+-------------+--------------
+`png`        | `ico`
+`svg`        | `png`
+
+### Examples
+
+TODO
+
 ## Optimize
 
-TODO: Describe convert tasks
+`optimize` tasks attempt to generate optimized versions of all of the input files found. These are generally declared after all other tasks in order to avoid conflicts with other task input file patterns, however, they can be declared at any point.
+
+The `"output"` configuration is entirely optional, however, the `"output.dir"` and `"output.files"` configurations can be useful to control where the optimized files are written to. By default, the optimized version of each input file is written to the same directory as that file with name derived from it (i.e. `"<%= file.base(true) %>.min<%= file.extension() %>"`).
+
+### Formats
+
+The following formats at supported by `optimize` tasks:
+
+Input Format | Output Format
+-------------+--------------
+`svg`        | *Ignored*
+
+### Examples
+
+Removes all previously optimized SVG files before re-generating them:
+
+``` json
+{
+  "tasks": [
+    {
+      "task": "clean",
+      "input": {
+        "files": "logo/**/*.min.svg"
+      }
+    },
+    {
+      "task": "optimize",
+      "input": {
+        "files": "logo/**/*.svg"
+      }
+    }
+  ]
+}
+```
+
+This way we can easily avoid generating optimized versions of previously optimized files.

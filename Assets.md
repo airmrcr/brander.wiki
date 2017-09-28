@@ -281,7 +281,7 @@ Creates ICO files each containing multiple PNG files:
         ]
       },
       "output": {
-        "files": "<%= file.base(true).replace(/-\d+x\d+$/, '') %>.ico"
+        "files": "<%= file.base(true).replace(/-\\d+x\\d+$/, '') %>.ico"
       },
       "options": {
         "groupBy": "<%= file.dir %>"

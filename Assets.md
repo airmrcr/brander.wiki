@@ -50,7 +50,18 @@ Tasks are split into the following types:
 
 The `"task"` configuration is used to identify one of these and the rest of the information is only needed to provide the specifics for that task. There are some variations relating to the configuration between these types that will be explained further in the sections below.
 
-TODO: Cover evaluated values (file.dir, file.name, option.groupBy)
+Some configurations can contain evaluated values. This means that you can interpolate data properties and execute embedded JavaScript using [Lodash's template](https://lodash.com/docs/#template), granting more powerful and dynamic file paths and greater control. The following task configurations can contain evaluated values and have the corresponding variables available within them:
+
+* `"input.dir"` and `"input.name"`:
+  * `config` -> The configuration instance.
+* `"output.dir"` and `"output.name"`:
+  * `config` -> The configuration instance.
+  * `file` -> The input file being processed. For `package` task, this will be the *first* input file.
+* `"options.groupBy"`:
+  * `config` -> The configuration instance.
+  * `file` -> The input file being grouped.
+
+Some of the examples below include configurations with evaluated values.
 
 ## Clean
 
@@ -210,7 +221,7 @@ This way we can easily avoid generating optimized versions of previously optimiz
 
 `package` tasks are capable of adding (and potentially converting) files in one format into a file in another format.
 
-The `"output"` configuration is **required**, however, the `"output.dir"` configuration is entirely optional and output files will be written to the same directory as the original input file, by default. As for the `"output.file"` and `"output.format"` configurations; only one is required but both can be provided for ultimate control. When the `"output.file"` configuration is provided and the `"output.format"` configuration isn't, an attempt will be made to derive the latter from `"output.files"` by parsing the file extension. Likewise, if the `"output.format"` configuration is provided and the `"output.file"` configuration isn't, an attempt will be made to derive the latter from `"output.format"` and the input file (i.e. `"<%= file.base(true) %>." + outputFile.format`).
+The `"output"` configuration is **required**, however, the `"output.dir"` configuration is entirely optional and output files will be written to the same directory as the original input file, by default. As for the `"output.file"` and `"output.format"` configurations; only one is required but both can be provided for ultimate control. When the `"output.file"` configuration is provided and the `"output.format"` configuration isn't, an attempt will be made to derive the latter from `"output.files"` by parsing the file extension. Likewise, if the `"output.format"` configuration is provided and the `"output.file"` configuration isn't, an attempt will be made to derive the latter from `"output.format"` and the *first* input file (i.e. `"<%= file.base(true) %>." + outputFile.format`).
 
 All `package` for image output formats support the `"options.sizes"` configuration can be used to control the size of the images that are added to the output file. This can be used to resize a single image into multiple images of varying sizes that are added the the output file, or it can be used to resize multiple files in the same manner. If omitted, Brander will attempt to read the real sizes of the input files itself. The `"options.groupBy"` configuration can be useful for using a single task declaration to package files in `png`/`svg` formats to multiple files in `ico` format.
 
@@ -228,4 +239,54 @@ Currently, `package` tasks that package files into `ico` files only support 1:1 
 
 ### Examples
 
-TODO
+Bundles all files into a ZIP file:
+
+``` json
+{
+  "tasks": [
+    {
+      "task": "clean",
+      "input": {
+        "files": "assets.zip"
+      }
+    },
+    {
+      "task": "package",
+      "input": {
+        "files": "**/*"
+      },
+      "output": {
+        "dir": ".",
+        "files": "assets.zip"
+      }
+    }
+  ]
+}
+```
+
+Creates ICO files each containing multiple PNG files:
+
+``` json
+{
+  "tasks": [
+    {
+      "task": "package",
+      "input": {
+        "files": [
+          "logo/**/*-16x16.png",
+          "logo/**/*-32x32.png",
+          "logo/**/*-64x64.png",
+          "logo/**/*-128x128.png",
+          "logo/**/*-256x256.png"
+        ]
+      },
+      "output": {
+        "files": "<%= file.base(true).replace(/-\d+x\d+$/, '') %>.ico"
+      },
+      "options": {
+        "groupBy": "<%= file.dir %>"
+      }
+    }
+  ]
+}
+```

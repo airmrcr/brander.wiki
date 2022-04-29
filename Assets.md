@@ -112,6 +112,7 @@ Input Format | Output Format
 ------------ | -------------
 `png`        | `ico`
 `svg`        | `ico`
+`svg`        | `jpeg`
 `svg`        | `png`
 
 Currently, `convert` tasks that convert files to `ico` format only support 1:1 aspect ratios correctly.

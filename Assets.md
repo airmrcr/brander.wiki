@@ -169,7 +169,7 @@ Converts PNG files with 1:1 aspect ratio to ICO files:
     {
       "task": "convert",
       "input": {
-        "files": "logo/base/my-brand-logo-@(16x16|32x32|64x64|128x128|256x256).png"
+        "files": "logo/base/my-brand-logo-@(16x16|32x32|48x48|256x256).png"
       },
       "output": {
         "format": "ico"

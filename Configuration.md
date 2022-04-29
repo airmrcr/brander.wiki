@@ -61,9 +61,9 @@ TODO: Update example to included `"docs"` configuration
 }
 ```
 
-For more information and examples on configuring [asset](https://github.com/NotNinja/brander/wiki/Assets) and [documentation](https://github.com/NotNinja/brander/wiki/Docs) generation, see their respective pages.
+For more information and examples on configuring [asset](https://github.com/neocotic/brander/wiki/Assets) and [documentation](https://github.com/neocotic/brander/wiki/Docs) generation, see their respective pages.
 
-We at [!ninja](https://not.ninja) use Brander to generate our own branding assets and docs. Take a look at our projects, in particularly the [.branderrc.json](https://github.com/NotNinja/branding/blob/master/.branderrc.json) file in our [branding](https://github.com/NotNinja/branding) repository.
+I use Brander personally to generate my own branding assets and docs, as well as for some of my own projects. Take a look at my projects, in particularly the [.branderrc.json](https://github.com/neocotic/branding/blob/master/.branderrc.json) file in my [branding](https://github.com/neocotic/branding) repository.
 
 # Schema
 

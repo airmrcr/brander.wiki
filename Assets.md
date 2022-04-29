@@ -1,4 +1,4 @@
-Brander's ability to generate assets is built on a task-based system which can be [configured](https://github.com/NotNinja/brander/wiki/Configuration) in the `.branderrc` file.
+Brander's ability to generate assets is built on a task-based system which can be [configured](https://github.com/neocotic/brander/wiki/Configuration) in the `.branderrc` file.
 
 The tasks are executed sequentially in the order in which they are declared within the configuration file. A task can only be executed for a single input and output format combination, however, you can simply declare multiple tasks for different formats or specify a `"options.groupBy"` to split up tasks into multiple executions. For example, the *following configuration is invalid* as the `"input.files"` configuration contains files of mixed formats:
 

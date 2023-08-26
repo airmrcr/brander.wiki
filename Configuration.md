@@ -2,7 +2,8 @@ Brander is entirely configuration based. It's designed so that there's minimal c
 
 1. `.branderrc` (JSON)
 2. `.branderrc.json` (JSON)
-3. `.branderrc.js` (JavaScript)
+3. `.branderrc.js` (ECMAScript Module)
+4. `.branderrc.mjs` (ECMAScript Module)
 
 Here's a small example of a configuration file:
 
